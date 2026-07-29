@@ -1,0 +1,194 @@
+/* RESET BÁSICO Y ESTILOS DE PANTALLA */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+  color: #333;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 20px;
+}
+
+header h1 {
+  color: #1a365d;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #4a5568;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.btn-print {
+  background-color: #2b6cb0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-print:hover {
+  background-color: #2c5282;
+}
+
+.section-block {
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 18px;
+  color: #2b6cb0;
+  border-bottom: 2px solid #cbd5e0;
+  padding-bottom: 6px;
+  margin-bottom: 15px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2d3748;
+  background-color: #f8fafc;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3182ce;
+  background-color: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ESTILOS DE TABLA DE FLUJO */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+th, td {
+  border: 1px solid #cbd5e0;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #edf2f7;
+  color: #2d3748;
+  font-size: 13px;
+}
+
+.step-num {
+  text-align: center;
+  font-weight: bold;
+  padding-top: 12px;
+}
+
+.btn-add {
+  background-color: #38a169;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background-color: #2f855a;
+}
+
+/* REGLAS EXCLUSIVAS PARA EXPORTAR / IMPRIMIR A PDF */
+@media print {
+  body {
+    background-color: #ffffff;
+    padding: 0;
+  }
+
+  .container {
+    box-shadow: none;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  h2 {
+    color: #000;
+    border-bottom: 1px solid #000;
+  }
+
+  input, textarea {
+    border: none;
+    background: transparent;
+    padding: 2px 0;
+  }
+
+  /* Convierte la caja del textarea en texto plano visible al imprimir */
+  textarea {
+    height: auto;
+  }
+
+  th {
+    background-color: #f0f0f0 !important;
+    color: #000;
+  }
+
+  th, td {
+    border: 1px solid #000;
+  }
+}

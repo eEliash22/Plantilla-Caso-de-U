@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plantilla de Caso de Uso</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="no-print">
+      <h1>Plantilla de Caso de Uso</h1>
+      <p>Llene los campos y haga clic en el botón para imprimir o guardar como PDF.</p>
+      <button type="button" onclick="window.print()" class="btn-print">Imprimir / Guardar en PDF</button>
+    </header>
+
+    <form id="useCaseForm">
+      
+      <!-- 1. INFORMACIÓN GENERAL -->
+      <section class="section-block">
+        <h2>1. Información General</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="codigo">Código / ID:</label>
+            <input type="text" id="codigo" placeholder="Ej. CU-001">
+          </div>
+          <div class="form-group">
+            <label for="nombre">Nombre del Caso de Uso:</label>
+            <input type="text" id="nombre" placeholder="Ej. Registrar Nuevo Usuario">
+          </div>
+          <div class="form-group">
+            <label for="autor">Autor / Diseñador:</label>
+            <input type="text" id="autor" placeholder="Tu Nombre">
+          </div>
+          <div class="form-group">
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha">
+          </div>
+          <div class="form-group">
+            <label for="version">Versión:</label>
+            <input type="text" id="version" placeholder="1.0">
+          </div>
+          <div class="form-group">
+            <label for="frecuencia">Frecuencia de Uso:</label>
+            <input type="text" id="frecuencia" placeholder="Ej. Alta / Varios accesos diarios">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DESCRIPCIÓN Y ACTORES -->
+      <section class="section-block">
+        <h2>2. Descripción y Actores</h2>
+        <div class="form-group">
+          <label for="descripcion">Descripción Breve:</label>
+          <textarea id="descripcion" rows="3" placeholder="Resumen de la meta o propósito de la funcionalidad..."></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="actor-principal">Actor Principal:</label>
+            <input type="text" id="actor-principal" placeholder="Ej. Cliente / Usuario Autenticado">
+          </div>
+          <div class="form-group">
+            <label for="actores-secundarios">Actores Secundarios:</label>
+            <input type="text" id="actores-secundarios" placeholder="Ej. Pasarela de Pago, Administrador">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRECONDICIONES Y POSTCONDICIONES -->
+      <section class="section-block">
+        <h2>3. Requisitos y Condiciones</h2>
+        <div class="form-group">
+          <label for="precondiciones">Precondiciones:</label>
+          <textarea id="precondiciones" rows="3" placeholder="Ej. El usuario debe estar autenticado en el sistema..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="postcondiciones">Postcondiciones:</label>
+          <textarea id="postcondiciones" rows="3" placeholder="Ej. El registro queda grabado en la base de datos y se envía un correo..."></textarea>
+        </div>
+      </section>
+
+      <!-- 4. FLUJO PRINCIPAL DE EVENTOS -->
+      <section class="section-block">
+        <h2>4. Flujo Principal de Eventos (Camino Feliz)</h2>
+        <table id="flowTable">
+          <thead>
+            <tr>
+              <th style="width: 10%;">Paso</th>
+              <th style="width: 45%;">Acción del Actor</th>
+              <th style="width: 45%;">Respuesta del Sistema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="step-num">1</td>
+              <td><textarea rows="2" placeholder="El usuario hace clic en..."></textarea></td>
+              <td><textarea rows="2" placeholder="El sistema despliega el formulario..."></textarea></td>
+            </tr>
+            <tr>
+              <td class="step-num">2</td>
+              <td><textarea rows="2" placeholder="El usuario ingresa los datos y confirma..."></textarea></td>
+              <td><textarea rows="2" placeholder="El sistema valida la información..."></textarea></td>
+            </tr>
+            <tr>
+              <td class="step-num">3</td>
+              <td><textarea rows="2" placeholder="El usuario presiona guardar..."></textarea></td>
+              <td><textarea rows="2" placeholder="El sistema almacena el registro y muestra mensaje de éxito..."></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+        <button type="button" class="btn-add no-print" onclick="addFlowRow()">+ Agregar Paso</button>
+      </section>
+
+      <!-- 5. FLUJOS ALTERNATIVOS Y EXCEPCIONES -->
+      <section class="section-block">
+        <h2>5. Flujos Alternativos y Excepciones</h2>
+        <div class="form-group">
+          <label for="flujo-alternativo">Flujos Alternativos:</label>
+          <textarea id="flujo-alternativo" rows="3" placeholder="Ej. 2a. Si el usuario selecciona la opción 'invitado', se salta el paso 3..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="excepciones">Excepciones / Manejo de Errores:</label>
+          <textarea id="excepciones" rows="3" placeholder="Ej. 2b. Si los datos están incompletos, el sistema muestra un mensaje de advertencia..."></textarea>
+        </div>
+      </section>
+
+      <!-- 6. OBSERVACIONES -->
+      <section class="section-block">
+        <h2>6. Notas y Observaciones</h2>
+        <div class="form-group">
+          <textarea id="observaciones" rows="3" placeholder="Reglas de negocio aplicables, interfaces asociadas o notas adicionales..."></textarea>
+        </div>
+      </section>
+
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
